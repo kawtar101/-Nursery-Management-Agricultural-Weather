@@ -43,6 +43,10 @@ closedialog.addEventListener("click",()=>{
 
 plantform.addEventListener("submit",(event) =>{
     event.preventDefault()
+// clearing the previous error messages
+Object.values(errorElements).forEach(error =>{
+    error.textContent=""
+})
 
     const newplant ={
 id :`P_${Date.now().toString().slice(0,9)}`,
@@ -56,8 +60,36 @@ id :`P_${Date.now().toString().slice(0,9)}`,
         image:image.value
     };
     const errors = validateplant(newplant)
+    // we'll check whether the field has an error message if it does we put 
+    //the message in its corresponding paragraph
+   if(errors.name){
+ errorElements.name.textContent = errors.name
+   }
+   if(errors.scientificName){
+    errorElements.scientificName.textContent=errors.scientificName
+   }
+   if(errors.category){
+    errorElements.category.textContent = errors.category
+   }
+   if (errors.exposition) {
+    errorElements.exposition.textContent = errors.exposition;
+}
+   if(errors.watering){
+    errorElements.watering.textContent=errors.watering
+   }
+   if(errors.quantity){
+    errorElements.quantity.textContent=errors.quantity
+   }
+   if(errors.price){
+    errorElements.price.textContent=errors.price
+   }
+   if(errors.image){
+    errorElements.image.textContent=errors.image
+   }
+
+
     if (Object.keys(errors).length>0){
-       console.log(errors)
+      
         return
     } 
 
