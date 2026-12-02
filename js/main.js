@@ -3,6 +3,9 @@ import { displayplants } from "./plants.js";
 import { validateplant } from "./validation.js";
 const data = await fetchData();
 displayplants(data)
+
+const deletebtn = document.querySelectorAll("[data-delete]");
+
 //for the dialog
 const addplantbtn = document.querySelector("#add-plant-btn")
 const plantdialog = document.querySelector("#plant-dialog")
@@ -92,6 +95,12 @@ id :`P_${Date.now().toString().slice(0,9)}`,
       
         return
     } 
+            // duplicated plants
+const duplicate = data.some(item => item.name.trim().toLowerCase() === newplant.name.trim().toLowerCase())
+if (duplicate){
+    errorElements.name.textContent = "this plant already exists"
+    return
+}
 
     newplant.quantity = Number(newplant.quantity)
     newplant.price = Number(newplant.price)
@@ -102,6 +111,7 @@ id :`P_${Date.now().toString().slice(0,9)}`,
     plantdialog.close()
 
 })
+
 
 console.log(data)
 
