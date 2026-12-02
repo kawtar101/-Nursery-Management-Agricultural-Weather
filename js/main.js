@@ -20,6 +20,19 @@ const watering = document.querySelector("#plant-watering");
 const plantexposition = document.querySelector("#plant-exposition")
 const image = document.querySelector("#plant-image");
 
+
+const errorElements={
+    name : document.querySelector("#plant-name-error"),
+     scientificName: document.querySelector("#scientific-name-error"),
+         category: document.querySelector("#plant-category-error"),
+       exposition: document.querySelector("#plant-exposition-error"),
+       watering: document.querySelector("#plant-watering-error"),
+       quantity: document.querySelector("#plant-quantity-error"),
+    price: document.querySelector("#plant-price-error"),
+    image: document.querySelector("#plant-image-error")
+
+}
+
 addplantbtn.addEventListener("click",() =>{
 plantdialog.showModal();
 })
@@ -36,16 +49,21 @@ id :`P_${Date.now().toString().slice(0,9)}`,
     name : plantname.value,
     scientificName: scientificname.value,
      category: category.value,
-       quantity: Number(quantityInput.value),
-      price: Number(plantprice.value),
+       quantity: quantityInput.value,
+      price: plantprice.value,
          watering: watering.value,
          exposition :plantexposition.value,
         image:image.value
     };
-    if (validateplant(newplant) != true){
-        alert(validateplant(newplant))
+    const errors = validateplant(newplant)
+    if (Object.keys(errors).length>0){
+       console.log(errors)
         return
     } 
+
+    newplant.quantity = Number(newplant.quantity)
+    newplant.price = Number(newplant.price)
+
     data.push(newplant)
     displayplants(data)
     plantform.reset()

@@ -4,24 +4,55 @@ const priceRegex = /^[0-9]+(\.[0-9]+)?$/;
 const quantityRegex = /^[0-9]+$/;
 
 export function validateplant(plant){
+    const errors={}
     if(!plant.name.trim()){
-          return "plant name ";
+       errors.name = "Plant name is required.";
     }
-     if(!nameRegex.test(plant.name)){
-          return "plant name can only contain letters and spaces and hyphen";
-    }
+else if(!nameRegex.test(plant.name)){
+          errors.name ="plant name can only contain letters and spaces and hyphen";
+    }     
+
+
     if(!plant.scientificName.trim()){
-       return "scientificname "; 
+      errors.scientificName = "Scientific name is required.";
     }
-    if(!scientificNameRegex.test(plant.scientificName)){
-          return "scientific name can only contain letters and spaces and hyphens";
+    else if (!scientificNameRegex.test(plant.scientificName)){
+          errors.scientificName="scientific name can only contain letters and spaces and hyphens";
     }
-    if(!priceRegex.test(String(plant.price))){
-        return "price must be a valid positive number";
+
+
+    if (!plant.category) {
+        errors.category = "Please select a category.";
     }
-   
-    if(!quantityRegex.test(String(plant.quantity))){
-      return "quantity must be a whole number";
+
+     if(!plant.exposition) {
+        errors.exposition = "Please select an exposition.";
     }
-    return true
+
+     if (!plant.watering.trim()) {
+        errors.watering = "Watering information is required.";
+    }
+
+
+ if (plant.price.trim() === "") {
+        errors.price = "Price is required.";
+           } 
+    else if(!priceRegex.test(String(plant.price))){
+      errors.price =  "price must be a valid positive number";
+    }
+
+
+      if (plant.quantity.trim() === "") {
+        errors.quantity = "Quantity is required.";}
+    else if(!quantityRegex.test(String(plant.quantity))){
+       errors.quantity =  "quantity must be a whole number";
+    }
+
+    if (plant.image.trim() && !/^https?:\/\/\S+\.\S+$/i.test(plant.image)) {
+        errors.image = "Please enter a valid image URL.";
+    }
+    
+
+
+    return errors
     }
