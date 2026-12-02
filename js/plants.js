@@ -1,5 +1,6 @@
 export function displayplants(plants){
 const container = document.querySelector("#plants-container")
+container.innerHTML =""
 plants.forEach(plant => {
 const card = document.createElement("article")
 card.innerHTML = `
