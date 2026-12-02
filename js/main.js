@@ -42,8 +42,6 @@ id :`P_${Date.now().toString().slice(0,9)}`,
          exposition :plantexposition.value,
         image:image.value
     };
-    
-    
     if (validateplant(newplant) != true){
         alert(validateplant(newplant))
         return
