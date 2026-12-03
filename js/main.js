@@ -1,10 +1,10 @@
 import { fetchData } from "./api.js";
 import { displayplants } from "./plants.js";
 import { validateplant } from "./validation.js";
+
+
 const data = await fetchData();
 displayplants(data)
-
-const deletebtn = document.querySelectorAll("[data-delete]");
 
 //for the dialog
 const addplantbtn = document.querySelector("#add-plant-btn")
@@ -22,6 +22,27 @@ const plantprice = document.querySelector("#plant-price")
 const watering = document.querySelector("#plant-watering");
 const plantexposition = document.querySelector("#plant-exposition")
 const image = document.querySelector("#plant-image");
+
+
+//this is for the search
+const searchInput = document.querySelector("#search-input");
+
+// we'll use this in event delegation
+const container = document.querySelector("#plants-container")
+container.addEventListener("click",(event) =>{
+    //checks wether the clicked elem is a delete btn
+  if(event.target.matches("[data-delete]")){
+    const plantId = event.target.dataset.delete;
+   const plantIndex = data.findIndex(plant => plant.id === plantId);
+
+console.log(plantIndex); 
+if (plantIndex !== -1) {
+    data.splice(plantIndex, 1);}
+    displayplants(data); //displqying the updated array
+   console.log(data); 
+    console.log(plantId)
+  }
+})
 
 
 const errorElements={
@@ -110,6 +131,19 @@ if (duplicate){
     plantform.reset()
     plantdialog.close()
 
+})
+
+
+//the search
+searchInput.addEventListener("input",(event) =>{
+    console.log(event.target.value); //this is the name enterd( event.target.value)
+  const searchvalue = event.target.value.trim().toLowerCase()
+  const filteredPlants = data.filter(plant => {
+    return plant.name.toLowerCase().includes(searchvalue)
+      || plant.scientificName.toLowerCase().includes(searchvalue);
+
+  })
+  displayplants(filteredPlants);
 })
 
 

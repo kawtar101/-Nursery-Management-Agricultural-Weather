@@ -10,7 +10,6 @@ card.innerHTML = `
             ${plant.quantity <= 5 ? '<span class="absolute right-3 top-3 rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">Critical Stock</span>': ''
             }
         </div>
-
         <div class="space-y-3 p-5">
             <div>
                 <h3 class="text-lg font-bold text-[#263B2D]"> ${plant.name}</h3>
