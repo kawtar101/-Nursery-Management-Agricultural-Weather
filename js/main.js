@@ -1,10 +1,12 @@
 import { fetchData } from "./api.js";
 import { displayplants } from "./plants.js";
 import { validateplant } from "./validation.js";
-
+import { combination } from "./filters.js";
 
 const data = await fetchData();
 displayplants(data)
+
+let  editingplantID = null
 
 //for the dialog
 const addplantbtn = document.querySelector("#add-plant-btn")
@@ -23,9 +25,12 @@ const watering = document.querySelector("#plant-watering");
 const plantexposition = document.querySelector("#plant-exposition")
 const image = document.querySelector("#plant-image");
 
-
+///
 //this is for the search
 const searchInput = document.querySelector("#search-input");
+
+//this is for filter
+const categoryfilter = document.querySelector("#category-filter")
 
 // we'll use this in event delegation
 const container = document.querySelector("#plants-container")
@@ -35,13 +40,36 @@ container.addEventListener("click",(event) =>{
     const plantId = event.target.dataset.delete;
    const plantIndex = data.findIndex(plant => plant.id === plantId);
 
+
 console.log(plantIndex); 
 if (plantIndex !== -1) {
     data.splice(plantIndex, 1);}
     displayplants(data); //displqying the updated array
    console.log(data); 
     console.log(plantId)
+
   }
+
+  
+   //this is for the edit button 
+   if (event.target.matches("[data-edit]")){
+    const plantId = event.target.dataset.edit
+    const planttoedit = data.find(plant => plant.id === plantId)
+    editingplantID = planttoedit.id
+    console.log(planttoedit)
+
+    plantname.value = planttoedit.name
+    scientificname.value = planttoedit.scientificName
+    category.value = planttoedit.category
+    plantexposition.value = planttoedit.exposition
+watering.value =planttoedit.watering
+quantityInput.value = planttoedit.quantity
+plantprice.value =planttoedit.price
+image.value = planttoedit.image
+
+plantdialog.showModal()
+
+   }
 })
 
 
@@ -73,7 +101,9 @@ Object.values(errorElements).forEach(error =>{
 })
 
     const newplant ={
-id :`P_${Date.now().toString().slice(0,9)}`,
+
+        //if it contains the id we eill keep it but if there isn't we'll add a new one
+id : editingplantID|| `P_${Date.now().toString().slice(0,9)}`,
     name : plantname.value,
     scientificName: scientificname.value,
      category: category.value,
@@ -117,7 +147,11 @@ id :`P_${Date.now().toString().slice(0,9)}`,
         return
     } 
             // duplicated plants
-const duplicate = data.some(item => item.name.trim().toLowerCase() === newplant.name.trim().toLowerCase())
+const duplicate = data.some(item =>
+     item.name.trim().toLowerCase() === newplant.name.trim().toLowerCase() &&
+    item.id !== editingplantID)
+
+
 if (duplicate){
     errorElements.name.textContent = "this plant already exists"
     return
@@ -126,7 +160,14 @@ if (duplicate){
     newplant.quantity = Number(newplant.quantity)
     newplant.price = Number(newplant.price)
 
-    data.push(newplant)
+    if(editingplantID !== null){
+        const plantindex = data.findIndex(plant => plant.id ===editingplantID)
+        data[plantindex]=newplant
+
+    }
+    else{
+    data.push(newplant)}
+    
     displayplants(data)
     plantform.reset()
     plantdialog.close()
@@ -134,18 +175,28 @@ if (duplicate){
 })
 
 
-//the search
-searchInput.addEventListener("input",(event) =>{
-    console.log(event.target.value); //this is the name enterd( event.target.value)
-  const searchvalue = event.target.value.trim().toLowerCase()
-  const filteredPlants = data.filter(plant => {
-    return plant.name.toLowerCase().includes(searchvalue)
-      || plant.scientificName.toLowerCase().includes(searchvalue);
+// //the search
+// searchInput.addEventListener("input",(event) =>{
+//     console.log(event.target.value); //this is the name enterd( event.target.value)
+//   const searchvalue = event.target.value.trim().toLowerCase()
+//   const filteredPlants = data.filter(plant => {
+//     return plant.name.toLowerCase().includes(searchvalue)
+//       || plant.scientificName.toLowerCase().includes(searchvalue);
 
-  })
-  displayplants(filteredPlants);
-})
+//   })
+//   displayplants(filteredPlants);
+// })
 
+ function updateplantes(){
+    const searchvalue = searchInput.value.trim()
+    const filtervalue = categoryfilter.value
+
+    const result = combination(data,searchvalue,filtervalue)
+
+    displayplants(result)
+ }
+searchInput.addEventListener("input",updateplantes)
+categoryfilter.addEventListener("change",updateplantes)
 
 console.log(data)
 
