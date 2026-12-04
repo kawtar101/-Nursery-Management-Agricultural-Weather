@@ -6,7 +6,9 @@ import { combination } from "./filters.js";
 const data = await fetchData();
 displayplants(data)
 
+
 let  editingplantID = null
+
 
 //for the dialog
 const addplantbtn = document.querySelector("#add-plant-btn")
@@ -14,6 +16,7 @@ const plantdialog = document.querySelector("#plant-dialog")
 
 //this is the form
 const plantform = document.querySelector("#plant-form")
+
 
 // these are the forms inputs
 const plantname = document.querySelector("#plant-name")
@@ -25,7 +28,12 @@ const watering = document.querySelector("#plant-watering");
 const plantexposition = document.querySelector("#plant-exposition")
 const image = document.querySelector("#plant-image");
 
-///
+
+///for the kpi
+const totalplants = document.querySelector("#total-plants")
+const totalquantity = document.querySelector("#total-quantity")
+const totalvalue =document.querySelector("#total-value")
+
 //this is for the search
 const searchInput = document.querySelector("#search-input");
 
@@ -45,6 +53,7 @@ console.log(plantIndex);
 if (plantIndex !== -1) {
     data.splice(plantIndex, 1);}
     displayplants(data); //displqying the updated array
+    updatekpi(data)
    console.log(data); 
     console.log(plantId)
 
@@ -103,7 +112,7 @@ Object.values(errorElements).forEach(error =>{
     const newplant ={
 
         //if it contains the id we eill keep it but if there isn't we'll add a new one
-id : editingplantID|| `P_${Date.now().toString().slice(0,9)}`,
+id : editingplantID || `P_${Date.now().toString().slice(0,9)}`,
     name : plantname.value,
     scientificName: scientificname.value,
      category: category.value,
@@ -163,14 +172,16 @@ if (duplicate){
     if(editingplantID !== null){
         const plantindex = data.findIndex(plant => plant.id ===editingplantID)
         data[plantindex]=newplant
+        updatekpi(data)
 
     }
     else{
     data.push(newplant)}
-    
+
     displayplants(data)
     plantform.reset()
     plantdialog.close()
+    updatekpi()
 
 })
 
@@ -186,6 +197,24 @@ if (duplicate){
 //   })
 //   displayplants(filteredPlants);
 // })
+
+
+function updatekpi(data){
+    const totalplantscount = data.length
+ const totalquantityy = data.reduce((quantitytotal,current)=> quantitytotal + current.quantity,0 )
+const totalstock = data.reduce((stocktotal,current) => stocktotal +(current.quantity*current.price),0)
+
+            totalplants.textContent = totalplantscount
+            totalquantity.textContent = totalquantityy
+            totalvalue.textContent = totalstock
+
+
+}
+updatekpi(data)
+
+
+
+
 
  function updateplantes(){
     const searchvalue = searchInput.value.trim()
