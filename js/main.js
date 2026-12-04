@@ -1,11 +1,12 @@
 import { fetchData } from "./api.js";
 import { displayplants } from "./plants.js";
 import { validateplant } from "./validation.js";
-import { combination } from "./filters.js";
+import { combination,sortplants } from "./filters.js";
 
 const data = await fetchData();
 displayplants(data)
-
+console.log(sortplants(data,"name-asc"),"name-asc")
+console.log(sortplants(data,"name-desc"),"name-desc")
 
 let  editingplantID = null
 
@@ -33,6 +34,8 @@ const image = document.querySelector("#plant-image");
 const totalplants = document.querySelector("#total-plants")
 const totalquantity = document.querySelector("#total-quantity")
 const totalvalue =document.querySelector("#total-value")
+
+const sortvalue = document.querySelector("#sort-select")
 
 //this is for the search
 const searchInput = document.querySelector("#search-input");
@@ -95,11 +98,14 @@ const errorElements={
 }
 
 addplantbtn.addEventListener("click",() =>{
+  editingplantID = null;
+  plantform.reset();
 plantdialog.showModal();
 })
 const closedialog = document.querySelector("#close-dialog-btn")
 closedialog.addEventListener("click",()=>{
     plantdialog.close();
+    editingplantID = null;
 })
 
 plantform.addEventListener("submit",(event) =>{
@@ -219,13 +225,14 @@ updatekpi(data)
  function updateplantes(){
     const searchvalue = searchInput.value.trim()
     const filtervalue = categoryfilter.value
-
-    const result = combination(data,searchvalue,filtervalue)
+  const sortvall = sortvalue.value
+    const result = combination(data,searchvalue,filtervalue,sortvall)
 
     displayplants(result)
  }
 searchInput.addEventListener("input",updateplantes)
 categoryfilter.addEventListener("change",updateplantes)
+sortvalue.addEventListener("change",updateplantes)
 
 console.log(data)
 
