@@ -2,7 +2,8 @@ import { fetchData } from "./api.js";
 import { displayplants } from "./plants.js";
 import { validateplant } from "./validation.js";
 import { combination,sortplants } from "./filters.js";
-
+import { getWeather } from "./weather.js";
+await getWeather("Rabat")
 const data = await fetchData();
 displayplants(data)
 console.log(sortplants(data,"name-asc"),"name-asc")
