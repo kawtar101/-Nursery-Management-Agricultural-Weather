@@ -98,7 +98,7 @@
                 <input type="text" id="city-input" name="city" placeholder="Enter a city..." required
                     class="min-w-0 flex-1 rounded-lg border border-[#DCE4D8] px-4 py-3 text-sm outline-none focus:border-[#6B8F5E] focus:ring-2 focus:ring-[#6B8F5E]/20">
 
-                <button type="submit"
+                <button  id= "search-btn" type="button"
                     class="rounded-lg bg-[#557A46] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#426437]">
                     Check Weather
                 </button>
@@ -113,24 +113,24 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <p class="text-sm text-gray-500">Current weather</p>
-                            <h3 class="text-xl font-bold text-[#263B2D]">Casablanca</h3>
+                            <h3 id = "weather-city"class="text-xl font-bold text-[#263B2D]">Casablanca</h3>
                         </div>
 
                         <span class="text-3xl">☀️</span>
                     </div>
 
-                    <p class="text-4xl font-bold text-[#263B2D]">24°C</p>
+                    <p id = "temp" class="text-4xl font-bold text-[#263B2D]">24°C</p>
 
                     <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
 
                         <div>
                             <p class="text-xs text-gray-500">Wind</p>
-                            <p class="font-semibold">12 km/h</p>
+                            <p id = "wind" class="font-semibold">12 km/h</p>
                         </div>
 
                         <div>
                             <p class="text-xs text-gray-500">Precipitation</p>
-                            <p class="font-semibold">0 mm</p>
+                            <p id = "weather-rain" class="font-semibold">0 mm</p>
                         </div>
 
                         <div>

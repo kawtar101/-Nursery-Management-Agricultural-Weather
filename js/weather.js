@@ -15,8 +15,6 @@ export async function getWeather(city) {
         throw new Error(`Response Status: ${res.status}`)
     }
     const data = await res.json()
-
-    console.log(data)
-   
+    data.location = city
     return data
 }

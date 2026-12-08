@@ -1,14 +1,13 @@
 import { fetchData } from "./api.js";
 import { displayplants } from "./plants.js";
 import { validateplant } from "./validation.js";
+import { renderWeather } from "./ui.js";
 import { combination,sortplants } from "./filters.js";
 import { getWeather } from "./weather.js";
-await getWeather("Rabat")
+const today =await getWeather("Rabat")
 const data = await fetchData();
+renderWeather(today)
 displayplants(data)
-console.log(sortplants(data,"name-asc"),"name-asc")
-console.log(sortplants(data,"name-desc"),"name-desc")
-
 let  editingplantID = null
 
 
@@ -16,9 +15,19 @@ let  editingplantID = null
 const addplantbtn = document.querySelector("#add-plant-btn")
 const plantdialog = document.querySelector("#plant-dialog")
 
+
+
+//weather
+const searchcity =document.querySelector("#city-input")
+const btnsearch = document.querySelector("#search-btn")
+
+
+
 //this is the form
 const plantform = document.querySelector("#plant-form")
 
+
+//
 
 // these are the forms inputs
 const plantname = document.querySelector("#plant-name")
@@ -70,7 +79,7 @@ if (plantIndex !== -1) {
     const planttoedit = data.find(plant => plant.id === plantId)
     editingplantID = planttoedit.id
     console.log(planttoedit)
-
+   //fill the form 
     plantname.value = planttoedit.name
     scientificname.value = planttoedit.scientificName
     category.value = planttoedit.category
@@ -234,6 +243,32 @@ updatekpi(data)
 searchInput.addEventListener("input",updateplantes)
 categoryfilter.addEventListener("change",updateplantes)
 sortvalue.addEventListener("change",updateplantes)
+
+
+
+//searching for a city weather (event)
+
+btnsearch.addEventListener("click",async(event) =>{
+    const cityname =searchcity.value
+    if(cityname.trim() === "")
+    {
+        return
+    }
+
+    
+const today =await getWeather(cityname)
+
+renderWeather(today)
+
+})
+//     try{
+//         const today =await getWeather(cityname)
+//         renderWeather(today)
+// }catch(error){
+//   console.log("Ville No exist pleqse enter reqal name")
+// }
+
+
 
 console.log(data)
 
