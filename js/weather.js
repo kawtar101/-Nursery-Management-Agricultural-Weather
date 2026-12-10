@@ -10,6 +10,7 @@ export async function getWeather(city) {
     url.searchParams.set("timezone", "auto")
     url.searchParams.set("units", "metric")
     url.searchParams.set("key", API_KEY)
+   try {
     const res = await fetch(url)
     if (!res.ok) {
         throw new Error(`Response Status: ${res.status}`)
@@ -17,4 +18,7 @@ export async function getWeather(city) {
     const data = await res.json()
     data.location = city
     return data
+}catch(error){
+    console.log("Errors status > ", error)
+}
 }
